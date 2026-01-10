@@ -1,0 +1,55 @@
+/* SIDEBAR */
+.admin-sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: linear-gradient(180deg, #1e1b4b, #312e81);
+  color: #e5e7eb;
+  height: 100vh;
+  padding: 20px 12px;
+  transition: transform 0.3s ease;
+}
+
+/* LINKS */
+.admin-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  color: #c7d2fe;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+/* HOVER */
+.admin-sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+/* ACTIVE */
+.admin-sidebar nav a.active {
+  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 64px; /* below header */
+    height: calc(100vh - 64px);
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+}

@@ -1,0 +1,196 @@
+/* product-list.css - only View Details button, styled exactly like old Add to Bag */
+
+.luxury-collection {
+  padding: 6rem 0 8rem;
+  background: linear-gradient(180deg, #fdfaf6 0%, #f8f4ed 100%);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+.collection-title {
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.8px;
+}
+
+.collection-subtitle {
+  font-size: 1.3rem;
+  color: #6b6b6b;
+  text-align: center;
+  margin-bottom: 4rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem 2rem;
+  align-items: stretch;
+}
+
+.product-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  transition: all 0.45s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-16px);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.12);
+}
+
+.product-image-container {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f9f7f4;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.08);
+}
+
+.product-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #c9a96e;
+  color: white;
+  padding: 0.5rem 1.1rem;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+.wishlist-btn:hover {
+  background: #c9a96e;
+  transform: scale(1.1);
+}
+
+.product-content {
+  padding: 1.6rem 1.8rem;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-name {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #222;
+  margin-bottom: 0.8rem;
+  line-height: 1.35;
+  min-height: 3em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+.rating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  color: #c9a96e;
+  font-weight: 600;
+  font-size: 0.98rem;
+  margin-bottom: 1rem;
+}
+
+.product-price {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 1rem 0 2rem;
+}
+
+/* View Details Button - styled exactly like old Add to Bag */
+.view-details-btn {
+  width: 100%;
+  padding: 1.1rem;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: auto;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.view-details-btn:hover {
+  background: #c9a96e;
+  color: #1a1a1a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(201, 169, 110, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .products-grid {
+    gap: 2.2rem 1.8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .collection-title {
+    font-size: 2.6rem;
+  }
+  .product-name {
+    font-size: 1.25rem;
+  }
+  .product-price {
+    font-size: 1.5rem;
+  }
+}

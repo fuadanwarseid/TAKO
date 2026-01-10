@@ -1,0 +1,55 @@
+/* BODY WRAPPER */
+.body-wrapper {
+  display: flex;
+  flex: 1;
+  width: 100%;
+}
+
+/* SIDEBAR */
+.admin-sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #1e1b4b, #312e81);
+  color: #e5e7eb;
+  padding: 20px 12px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, visibility 0.3s ease;
+  height: calc(100vh - 64px); /* minus header height */
+  overflow-y: auto;
+  position: relative;
+}
+
+/* MAIN CONTENT */
+.admin-main {
+  flex: 1;
+  background: #f9fafb;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .body-wrapper {
+    flex-direction: column; /* stack for layout */
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    top: 64px; /* below header */
+    left: 0;
+    height: calc(100vh - 64px);
+    width: 80%; /* sidebar takes 80% of mobile width */
+    max-width: 300px;
+    background: linear-gradient(180deg, #1e1b4b, #312e81);
+    transform: translateX(-100%); /* hidden by default */
+    z-index: 1000;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0); /* slide-in */
+  }
+
+  .admin-main {
+    padding: 16px;
+  }
+}
