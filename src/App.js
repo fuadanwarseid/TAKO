@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 
@@ -13,17 +14,30 @@ import AdminRoutes from './admin/AdminRoutes';
 import AdminLogin from './admin/pages/AdminLogin';
 
 // Protected Route for Admin
+=======
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import AdminRoutes from "./admin/AdminRoutes";
+import AdminLogin from "./admin/pages/AdminLogin"; 
+
+// Protected Route Component
+>>>>>>> eaf16dcf572beef676b61f765be87033797ed5c4
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("access_token");
   return token ? children : <Navigate to="/admin/login" replace />;
 };
 
+<<<<<<< HEAD
 // Public Route for Admin Login (redirect if already logged in)
+=======
+// Public Route (for login) - redirect if already logged in
+>>>>>>> eaf16dcf572beef676b61f765be87033797ed5c4
 const PublicRoute = ({ children }) => {
   const token = localStorage.getItem("access_token");
   return token ? <Navigate to="/admin/dashboard" replace /> : children;
 };
 
+<<<<<<< HEAD
 // Main Customer App Component (with its own state and logic)
 function CustomerApp() {
   const navigate = useNavigate();
@@ -137,6 +151,12 @@ export default function App() {
       <Route path="/*" element={<CustomerApp />} />
 
       {/* Admin Login (public) */}
+=======
+export default function App() {
+  return (
+    <Routes>
+      {/* Public Login Page */}
+>>>>>>> eaf16dcf572beef676b61f765be87033797ed5c4
       <Route
         path="/admin/login"
         element={
@@ -146,7 +166,11 @@ export default function App() {
         }
       />
 
+<<<<<<< HEAD
       {/* Protected Admin Dashboard and sub-routes */}
+=======
+      {/* Protected Admin Routes */}
+>>>>>>> eaf16dcf572beef676b61f765be87033797ed5c4
       <Route
         path="/admin/*"
         element={
@@ -155,6 +179,13 @@ export default function App() {
           </ProtectedRoute>
         }
       />
+<<<<<<< HEAD
+=======
+
+      {/* Redirect root or unknown paths */}
+      <Route path="/" element={<Navigate to="/admin/login" replace />} />
+      <Route path="*" element={<Navigate to="/admin/login" replace />} />
+>>>>>>> eaf16dcf572beef676b61f765be87033797ed5c4
     </Routes>
   );
 }
